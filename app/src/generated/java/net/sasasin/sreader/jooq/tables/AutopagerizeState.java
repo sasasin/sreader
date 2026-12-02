@@ -34,6 +34,7 @@ import org.jooq.TableOptions;
 import org.jooq.UniqueKey;
 import org.jooq.impl.DSL;
 import org.jooq.impl.Internal;
+import org.jooq.impl.LazySchema;
 import org.jooq.impl.SQLDataType;
 import org.jooq.impl.TableImpl;
 
@@ -79,7 +80,7 @@ public class AutopagerizeState extends TableImpl<AutopagerizeStateRecord> {
     }
 
     private AutopagerizeState(Name alias, Table<AutopagerizeStateRecord> aliased, Field<?>[] parameters, Condition where) {
-        super(alias, null, aliased, parameters, DSL.comment(""), TableOptions.table(), where);
+        super(alias, aliased == null ? new LazySchema(DSL.name("public"), DSL.comment(""), () -> Public.PUBLIC) : null, aliased, parameters, DSL.comment(""), TableOptions.table(), where);
     }
 
     /**
@@ -132,7 +133,7 @@ public class AutopagerizeState extends TableImpl<AutopagerizeStateRecord> {
 
         @Override
         public AutopagerizeStatePath as(Table<?> alias) {
-            return new AutopagerizeStatePath(alias.getQualifiedName(), this);
+            return new AutopagerizeStatePath(alias.getUnqualifiedName(), this);
         }
     }
 
@@ -183,7 +184,7 @@ public class AutopagerizeState extends TableImpl<AutopagerizeStateRecord> {
 
     @Override
     public AutopagerizeState as(Table<?> alias) {
-        return new AutopagerizeState(alias.getQualifiedName(), this);
+        return new AutopagerizeState(alias.getUnqualifiedName(), this);
     }
 
     /**

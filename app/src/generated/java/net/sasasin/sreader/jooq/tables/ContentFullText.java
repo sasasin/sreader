@@ -37,6 +37,7 @@ import org.jooq.TableOptions;
 import org.jooq.UniqueKey;
 import org.jooq.impl.DSL;
 import org.jooq.impl.Internal;
+import org.jooq.impl.LazySchema;
 import org.jooq.impl.SQLDataType;
 import org.jooq.impl.TableImpl;
 
@@ -148,7 +149,7 @@ public class ContentFullText extends TableImpl<ContentFullTextRecord> {
     }
 
     private ContentFullText(Name alias, Table<ContentFullTextRecord> aliased, Field<?>[] parameters, Condition where) {
-        super(alias, null, aliased, parameters, DSL.comment(""), TableOptions.table(), where);
+        super(alias, aliased == null ? new LazySchema(DSL.name("public"), DSL.comment(""), () -> Public.PUBLIC) : null, aliased, parameters, DSL.comment(""), TableOptions.table(), where);
     }
 
     /**
@@ -201,7 +202,7 @@ public class ContentFullText extends TableImpl<ContentFullTextRecord> {
 
         @Override
         public ContentFullTextPath as(Table<?> alias) {
-            return new ContentFullTextPath(alias.getQualifiedName(), this);
+            return new ContentFullTextPath(alias.getUnqualifiedName(), this);
         }
     }
 
@@ -297,7 +298,7 @@ public class ContentFullText extends TableImpl<ContentFullTextRecord> {
 
     @Override
     public ContentFullText as(Table<?> alias) {
-        return new ContentFullText(alias.getQualifiedName(), this);
+        return new ContentFullText(alias.getUnqualifiedName(), this);
     }
 
     /**

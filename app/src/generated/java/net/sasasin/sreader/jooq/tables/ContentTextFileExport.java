@@ -37,6 +37,7 @@ import org.jooq.TableOptions;
 import org.jooq.UniqueKey;
 import org.jooq.impl.DSL;
 import org.jooq.impl.Internal;
+import org.jooq.impl.LazySchema;
 import org.jooq.impl.SQLDataType;
 import org.jooq.impl.TableImpl;
 
@@ -109,7 +110,7 @@ public class ContentTextFileExport extends TableImpl<ContentTextFileExportRecord
     }
 
     private ContentTextFileExport(Name alias, Table<ContentTextFileExportRecord> aliased, Field<?>[] parameters, Condition where) {
-        super(alias, null, aliased, parameters, DSL.comment(""), TableOptions.table(), where);
+        super(alias, aliased == null ? new LazySchema(DSL.name("public"), DSL.comment(""), () -> Public.PUBLIC) : null, aliased, parameters, DSL.comment(""), TableOptions.table(), where);
     }
 
     /**
@@ -164,7 +165,7 @@ public class ContentTextFileExport extends TableImpl<ContentTextFileExportRecord
 
         @Override
         public ContentTextFileExportPath as(Table<?> alias) {
-            return new ContentTextFileExportPath(alias.getQualifiedName(), this);
+            return new ContentTextFileExportPath(alias.getUnqualifiedName(), this);
         }
     }
 
@@ -241,7 +242,7 @@ public class ContentTextFileExport extends TableImpl<ContentTextFileExportRecord
 
     @Override
     public ContentTextFileExport as(Table<?> alias) {
-        return new ContentTextFileExport(alias.getQualifiedName(), this);
+        return new ContentTextFileExport(alias.getUnqualifiedName(), this);
     }
 
     /**
