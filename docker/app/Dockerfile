@@ -3,6 +3,13 @@ FROM maven:3.10.0-eclipse-temurin-25
 WORKDIR /workspace
 COPY pom.xml /workspace/pom.xml
 COPY app/pom.xml /workspace/app/pom.xml
+# Playwright bundles a Node.js driver binary. Official Node.js Linux binaries
+# link against libatomic.so.1 since Node.js 25, and the maven base image does
+# not ship that library, so install it before running the Playwright CLI.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libatomic1 \
+    && rm -rf /var/lib/apt/lists/*
+
 ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
 RUN mvn -pl app org.codehaus.mojo:exec-maven-plugin:3.7.0:java \
     -Dexec.mainClass=com.microsoft.playwright.CLI \
