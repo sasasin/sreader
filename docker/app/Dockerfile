@@ -11,7 +11,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
-RUN mvn -pl app org.codehaus.mojo:exec-maven-plugin:3.7.0:java \
+RUN mvn -pl app org.codehaus.mojo:exec-maven-plugin:3.8.0:java \
     -Dexec.mainClass=com.microsoft.playwright.CLI \
     -Dexec.args="install --with-deps chromium"
 ENV PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
